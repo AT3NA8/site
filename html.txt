@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> [//] PROTOCOLO-ADM-01 </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="container">
+        <header>
+            <h1 class="glitch" data-text="A-01-ENTRY-PROTOCOLO">A-01-ENTRY-PROTOCOLO</h1>
+            <h2>// Formulário de Acesso e Classificação</h2>
+            <p>// Preencha com atenção. Todos os campos são calculados para a pontuação final.</p>
+        </header>
+
+        <form id="protocoloForm">
+            <fieldset>
+                <legend class="section-title"> > IDENTIFICAÇÃO DE USUÁRIO < </legend>
+                
+                <div class="input-group">
+                    <label for="nome">Nome/Nickname no DC:</label>
+                    <input type="text" id="nome" required oninput="calcularPontuacao()">
+                    <span class="calc-info" id="pontosNome">PONTOS: +10</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="dataNasc">Data de Nascimento (Idade Min. 16):</label>
+                    <input type="date" id="dataNasc" required onchange="calcularPontuacao()">
+                    <span class="calc-info" id="pontosIdade">PONTOS: 0</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="estado">Estado/País (Localização):</label>
+                    <input type="text" id="estado" required oninput="calcularPontuacao()">
+                    <span class="calc-info" id="pontosEstado">PONTOS: +5</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="interesse">Área de Interesse Principal:</label>
+                    <select id="interesse" onchange="calcularPontuacao()">
+                        <option value="DevOps">01. DevOps/Sistemas</option>
+                        <option value="Frontend">02. Front-end (Web)</option>
+                        <option value="Backend">03. Back-end (APIs/Dados)</option>
+                        <option value="Seguranca">04. Segurança/Redes</option>
+                        <option value="Comunidade">05. Gestão/Comunidade</option>
+                    </select>
+                    <span class="calc-info" id="pontosInteresse">PONTOS: +15</span>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend class="section-title"> > TESTE DE CONHECIMENTO (REGRAS) < </legend>
+                
+                <div class="question-group">
+                    <p>01. Qual é a ação imediata correta ao presenciar um ato de flood ou spam?</p>
+                    <label><input type="radio" name="q1" value="A" onclick="calcularPontuacao()"> A. Ignorar e esperar a moderação agir.</label>
+                    <label><input type="radio" name="q1" value="B" onclick="calcularPontuacao()"> B. Avisar um Mod/Admin e coletar provas.</label>
+                    <label><input type="radio" name="q1" value="C" onclick="calcularPontuacao()"> C. Responder ao spam para alertar outros membros.</label>
+                    <span class="calc-info" id="pontosQ1">PONTOS: 0</span>
+                </div>
+
+                <div class="question-group">
+                    <p>02. A troca de conteúdo pirata ou links maliciosos na comunidade é permitida?</p>
+                    <label><input type="radio" name="q2" value="A" onclick="calcularPontuacao()"> A. Sim, se for em canais privados.</label>
+                    <label><input type="radio" name="q2" value="B" onclick="calcularPontuacao()"> B. Não, é estritamente proibida.</label>
+                    <label><input type="radio" name="q2" value="C" onclick="calcularPontuacao()"> C. Apenas para fins educacionais.</label>
+                    <span class="calc-info" id="pontosQ2">PONTOS: 0</span>
+                </div>
+
+                <div class="question-group">
+                    <p>03. Para promover outro servidor/grupo, o que é necessário?</p>
+                    <label><input type="radio" name="q3" value="A" onclick="calcularPontuacao()"> A. Não é permitido sob nenhuma circunstância.</label>
+                    <label><input type="radio" name="q3" value="B" onclick="calcularPontuacao()"> B. Pedir autorização explícita de um Admin Sênior.</label>
+                    <label><input type="radio" name="q3" value="C" onclick="calcularPontuacao()"> C. Publicar apenas uma vez no canal geral.</label>
+                    <span class="calc-info" id="pontosQ3">PONTOS: 0</span>
+                </div>
+            </fieldset>
+
+            <div id="resultado-final">
+                <p class="section-title"> > CLASSIFICAÇÃO TOTAL < </p>
+                <div id="display-pontuacao">
+                    <span class="label-calc">PONTUAÇÃO BRUTA: </span>
+                    <span id="pontuacaoBruta" class="valor-calc">0</span>
+                    <span class="label-calc">PONTUAÇÃO DE AVALIAÇÃO: </span>
+                    <span id="pontuacaoAvaliacao" class="valor-calc">0</span>
+                </div>
+                <div id="status-candidato">
+                    <span id="status" class="valor-calc">STATUS: PENDENTE</span>
+                </div>
+                <button type="submit" id="submitBtn">/// ENVIAR PROTOCOLO ///</button>
+            </div>
+            
+            <p id="msg-envio" class="hidden">PROTOCOLO RECEBIDO. AGUARDANDO VERIFICAÇÃO FINAL.</p>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
